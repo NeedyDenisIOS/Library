@@ -35,7 +35,6 @@ public class Loan {
         return timestamp;
     }
 
-
     @Override
     public String toString() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
