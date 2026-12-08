@@ -54,6 +54,7 @@ public abstract class LibraryItem {
                 getId(), getTitle(), getAuthor(), getGenre(), getYear());
     }
 
+
     @Override
     public int hashCode() {
         return Integer.hashCode(getId());
