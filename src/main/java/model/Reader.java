@@ -59,7 +59,6 @@ public class Reader {
                 getId(), getFullName(), getContact());
     }
 
-
     @Override
     public int hashCode() {
         return Integer.hashCode(getId());
