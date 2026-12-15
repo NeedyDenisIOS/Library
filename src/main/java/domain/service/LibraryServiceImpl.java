@@ -8,10 +8,7 @@ import domain.repository.BookRepository;
 import domain.repository.LoanRepository;
 import domain.repository.ReaderRepository;
 
-import java.util.Collection;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.stream.Collectors;
 
@@ -149,5 +146,40 @@ public class LibraryServiceImpl implements LibraryService {
                 .mapToInt(LibraryItem::getYear)
                 .average()
                 .orElse(0);
+    }
+
+    @Override
+    public List<LibraryItem> getTopNBooks(int n, boolean oldest) {
+        Comparator<LibraryItem> comparator = Comparator.comparingInt(LibraryItem::getYear);
+        if (!oldest) {
+            comparator = comparator.reversed();
+        }
+
+        return bookRepository.findAll().stream()
+                .sorted(comparator)
+                .limit(n)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<Reader> getMostActiveReader() {
+        return readerRepository.findAll().stream()
+                .max(Comparator.comparingInt(r -> r.getBorrowedBookId().size()));
+    }
+
+    @Override
+    public boolean hasUnreturnedBooks(long readerId) {
+        Reader reader = readerRepository.findReaderById(readerId);
+        if (reader == null) {
+            throw new ReaderNotFoundException(readerId);
+        }
+
+        return !reader.getBorrowedBookId().isEmpty();
+    }
+
+    @Override
+    public Map<String, Long> getReportByAuthor() {
+        return bookRepository.findAll().stream()
+                .collect(Collectors.groupingBy(LibraryItem::getAuthor, Collectors.counting()));
     }
 }

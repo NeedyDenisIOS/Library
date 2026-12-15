@@ -25,5 +25,8 @@ public interface LibraryService {
     List<LibraryItem> getBooksByAuthorSortedByYear(String author);
     Map<String, Long> getBookCountByGenre(String genre);
     double getAverageYear();
-
+    List<LibraryItem> getTopNBooks(int n, boolean oldest);
+    Optional<Reader> getMostActiveReader();
+    boolean hasUnreturnedBooks(long readerId);
+    Map<String, Long> getReportByAuthor();
 }
